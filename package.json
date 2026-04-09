@@ -1,7 +1,7 @@
 {
-    "name": "prashant-koirala-portfolio",
+    "name": "karishma-kumavat-portfolio",
     "version": "1.0.0",
-    "description": "Prashant Koirala's Portfolio",
+    "description": "Karishma Kumavat's Portfolio",
     "main": "index.js",
     "scripts": {
       "dev": "vite",
@@ -10,7 +10,7 @@
       "host": "vite --host"
     },
     "keywords": [],
-    "author": "Prashant Koirala",
+    "author": "Karishma Kumavat",
     "license": "MIT",
     "dependencies": {
       "gsap": "^3.13.0",

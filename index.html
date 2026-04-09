@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prashant Koirala | Portfolio</title>
+    <title>Karishma Kumavat | Portfolio</title>
     <link rel="icon" href="/images/global/site-icon.png" />
 
     <link rel="stylesheet" href="/css/transition.css" />
@@ -12,10 +12,13 @@
     <link rel="stylesheet" href="/css/menu.css" />
     <link rel="stylesheet" href="/css/home.css" />
     <link rel="stylesheet" href="/css/about.css" />
-    <link rel="stylesheet" href="/css/project.css" />
+    <!-- project styles are in home.css -->
     <link rel="stylesheet" href="/css/contact.css" />
     <link rel="stylesheet" href="/css/footer.css" />
-
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
   </head>
   <body>
     <!-- page transition  -->
@@ -28,76 +31,89 @@
     </div>
 
     <div class="page home-page">
-        <!-- nav -->
-        <nav>
-          <div class="logo">
-            <div class="logo-container">
-              <p class="mn"><a href="/">P ✦ K</a></p>
-            </div>
+      <!-- nav -->
+      <nav>
+        <div class="logo">
+          <div class="logo-container">
+            <a href="/" class="logo-link">
+              <img src="/images/KLOGO.svg" alt="Logo" class="logo-img" />
+            </a>
           </div>
-          <div class="menu-toggle-btn">
-            <div class="menu-toggle-btn-wrapper">
-              <p class="mn open-label">Menu</p>
-              <p class="mn close-label">Close</p>
-            </div>
+        </div>
+        <div class="menu-toggle-btn">
+          <div class="menu-toggle-btn-wrapper">
+            <p class="mn open-label">Menu</p>
+            <p class="mn close-label">Close</p>
           </div>
-        </nav>
-  
-        <div class="nav-overlay">
-          <div class="nav-items">
-            <div class="nav-item active">
-              <p><a href="/">Home</a></p>
-            </div>
+        </div>
+      </nav>
 
-            <!-- Might add in future but disabled for now - Prashant -->
-            <!-- <div class="nav-item">
-              <p><a href="/work">Work</a></p>
+      <div class="nav-overlay">
+        <div class="nav-items">
+          <div class="nav-item active">
+            <p><a href="#home" data-section="home">Home</a></p>
+          </div>
+          <div class="nav-item">
+            <p><a href="#about" data-section="about">About</a></p>
+          </div>
+          <div class="nav-item">
+            <p><a href="#services" data-section="services">Services</a></p>
+          </div>
+          <div class="nav-item">
+            <p><a href="#work" data-section="work">Work</a></p>
+          </div>
+          <div class="nav-item">
+            <p><a href="#contact" data-section="contact">Contact</a></p>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-header">
+              <p class="mn">Find Me</p>
             </div>
-            <div class="nav-item">
-              <p><a href="/about">About</a></p>
-            </div> -->
-            <div class="nav-item">
-              <p><a href="/contact">Contact</a></p>
+            <div class="nav-footer-item-copy">
+              <p class="mn">
+                <a href="https://github.com/prashantkoirala465" target="_blank"
+                  >Github</a
+                >
+              </p>
+              <p class="mn">
+                <a
+                  href="https://www.linkedin.com/in/prashantkoirala/"
+                  target="_blank"
+                  >LinkedIn</a
+                >
+              </p>
             </div>
           </div>
-          <div class="nav-footer">
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-header">
-                <p class="mn">Find Me</p>
-              </div>
-              <div class="nav-footer-item-copy">
-                <p class="mn"><a href="https://github.com/prashantkoirala465" target="_blank">Github</a></p>
-                <p class="mn"><a href="https://www.linkedin.com/in/prashantkoirala/" target="_blank">LinkedIn</a></p>
-              </div>
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-copy">
+              <p class="mn"></p>
             </div>
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-copy">
-                <p class="mn"></p>
-              </div>
+          </div>
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-header">
+              <p class="mn">Get in Touch</p>
             </div>
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-header">
-                <p class="mn">Get in Touch</p>
-              </div>
-              <div class="nav-footer-item-copy">
-                <p class="mn">
-                  <a href="mailto:prashantkoirala465@gmail.com" target="_blank"
-                    >prashantkoirala465@gmail.com</a
-                  >
-                </p>
-              </div>
+            <div class="nav-footer-item-copy">
+              <p class="mn">
+                <a href="mailto:karishmakumavat27@gmail.com" target="_blank"
+                  >karishmakumavat27@gmail.com</a
+                >
+              </p>
             </div>
           </div>
         </div>
-             
-        <!-- home - hero -->
-      <section class="hero">
+      </div>
+
+      <!-- home - hero -->
+      <section class="hero" id="home">
         <div class="hero-header-wrapper">
           <div class="hero-header hero-header-1">
-            <h1>Prashant</h1>
+            <h1>Karishma</h1>
           </div>
           <div class="hero-header hero-header-2">
-            <h1>Koirala</h1>
+            <h1>Kumavat</h1>
           </div>
         </div>
         <div class="hero-footer">
@@ -105,288 +121,429 @@
             <img src="/images/global/symbols.png" alt="" />
           </div>
           <div class="hero-footer-scroll-down">
-            <p class="mn"><a href="https://drive.google.com/file/d/1lhunYlVGdRqDiOsPf6xECVWj0x6tDbzR/view?usp=sharing" target="_blank" class="resume-link"> Fetch // Resume</a></p>
+            <p class="mn">
+              <a
+                href="https://drive.google.com/file/d/1lhunYlVGdRqDiOsPf6xECVWj0x6tDbzR/view?usp=sharing"
+                target="_blank"
+                class="resume-link"
+              >
+                Fetch // Resume</a
+              >
+            </p>
           </div>
           <div class="hero-footer-tags">
-            <p class="mn">Showcase Mode: ON </p>
+            <p class="mn">Showcase Mode: ON</p>
           </div>
+        </div>
+        <div class="hero-social-icons">
+          <a
+            href="https://www.linkedin.com/in/karishma-kumavat-480891241/"
+            target="_blank"
+            class="social-icon"
+            aria-label="LinkedIn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/Karish-27"
+            target="_blank"
+            class="social-icon"
+            aria-label="GitHub"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+          </a>
         </div>
       </section>
 
       <!-- home - hero img holder -->
       <section class="hero-img-holder">
         <div class="hero-img">
-          <img src="/images/hero/image-1.jpg" alt="" />
+          <img src="/images/hero/aurelia.png" alt="" />
         </div>
       </section>
 
-
-
-<!-- about - about hero -->
-<section class="about-hero">
-    <div class="about-hero-header">
-      <h1>Hi, I'm</h1>
-      <h1>Prashant</h1>
-    </div>
-    <div class="about-hero-bio">
-      <p class="ss">
-        I'm a designer and full-stack developer who's obsessed with creating 
-        award-worthy digital experiences. From crafting pixel-perfect interfaces 
-        to architecting robust backend systems, I live at the intersection where 
-        beautiful design meets clean code. My work draws inspiration from the best 
-        of Awwwards — those jaw-dropping sites that make you pause mid-scroll and 
-        wonder "how did they do that?"
-      </p>
-      <p class="mn">Code / Design / Craft / Repeat</p>
-    </div>
-    <div class="about-hero-portrait">
-      <img
-        src="/images/services-header/portrait.jpeg"
-        alt="Prashant Koirala Portrait"
-      />
-    </div>
-  </section>
-
-
-
-
-
-
-
-
-
-
-
-
-      
-
-      <!-- home - featured work -->
-      <section class="featured-work">
-        <div class="featured-images"></div>
-        <div class="featured-titles">
-          <div class="featured-title-wrapper">
-            <h1 class="featured-title">Featured Projects</h1>
-          </div>
-          <div class="featured-title-wrapper">
-            <div class="featured-title-img">
-              <img src="/images/work-items/work-item-1.jpg" alt="" />
-            </div>
-            <h1 class="featured-title">Triad Portfolio</h1>
-          </div>
-          <div class="featured-title-wrapper">
-            <div class="featured-title-img">
-              <img src="/images/work-items/work-item-2.jpg" alt="" />
-            </div>
-            <h1 class="featured-title">Pinnacle Urja</h1>
-          </div>
-          <div class="featured-title-wrapper">
-            <div class="featured-title-img">
-              <img src="/images/work-items/work-item-4.jpg" alt="" />
-            </div>
-            <h1 class="featured-title">Ocean Education</h1>
-          </div>
-          <div class="featured-title-wrapper">
-            <div class="featured-title-img">
-              <img src="/images/work-items/work-item-5.jpg" alt="" />
-            </div>
-            <h1 class="featured-title">Sign2Text</h1>
-          </div>
+      <!-- about - about hero -->
+      <section class="about-hero" id="about">
+        <div class="about-hero-header">
+          <h1>Hi, I'm</h1>
+          <h1>Karishma</h1>
         </div>
-        <div class="featured-work-indicator"></div>
-        <div class="featured-work-footer">
-          <p class="mn">Project Portfoliio [ 10 ]</p>
-          <p class="mn">///////////////////</p>
-          <p class="mn"><a href="#">View All Projects</a></p>
+        <div class="about-hero-portrait">
+          <img src="/images/KarishAVATAR.svg" alt="Karishma Avatar" />
         </div>
-      </section>
-
-      
-
-
-
-           <!-- home - services header -->
-           <section class="services-header">
-            <div class="services-header-content">
-              <div class="services-profile-icon">
-                <img
-                  src="/images/services-header/portrait.jpeg"
-                  alt="Prashant Koirala's Portrait"
+        <div class="about-hero-bio">
+          <p class="ss">
+            I'm a full-stack developer focused on building scalable,
+            high-performance digital solutions with precision and purpose,
+            specializing in crafting seamless frontend experiences and
+            architecting robust, efficient backend systems. My approach is
+            rooted in clean, maintainable code and thoughtful system design,
+            ensuring long-term reliability and performance while delivering
+            products that not only function flawlessly but also create
+            meaningful real-world impact.
+          </p>
+        </div>
+        <div class="about-tech-stack">
+          <div class="tech-stack-grid">
+            <div class="tech-icon" title="MongoDB">
+              <i class="devicon-mongodb-plain"></i>
+              <span>MongoDB</span>
+            </div>
+            <div class="tech-icon" title="Express.js">
+              <i class="devicon-express-original"></i>
+              <span>Express</span>
+            </div>
+            <div class="tech-icon" title="React">
+              <i class="devicon-react-original"></i>
+              <span>React</span>
+            </div>
+            <div class="tech-icon" title="Node.js">
+              <i class="devicon-nodejs-plain"></i>
+              <span>Node.js</span>
+            </div>
+            <div class="tech-icon" title="Git">
+              <i class="devicon-git-plain"></i>
+              <span>Git</span>
+            </div>
+            <div class="tech-icon" title="TypeScript">
+              <i class="devicon-typescript-plain"></i>
+              <span>TypeScript</span>
+            </div>
+            <div class="tech-icon" title="Next.js">
+              <i class="devicon-nextjs-plain"></i>
+              <span>Next.js</span>
+            </div>
+            <div class="tech-icon" title="HTML5">
+              <i class="devicon-html5-plain"></i>
+              <span>HTML</span>
+            </div>
+            <div class="tech-icon" title="CSS3">
+              <i class="devicon-css3-plain"></i>
+              <span>CSS</span>
+            </div>
+            <div class="tech-icon" title="JavaScript">
+              <i class="devicon-javascript-plain"></i>
+              <span>JavaScript</span>
+            </div>
+            <div class="tech-icon" title="GSAP">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.6 21.6c-5.292 0-9.6-4.308-9.6-9.6S6.108 2.4 11.4 2.4c2.664 0 5.076 1.08 6.816 2.832l-2.484 2.4C14.58 6.468 13.044 5.88 11.4 5.88c-3.372 0-6.12 2.748-6.12 6.12s2.748 6.12 6.12 6.12c2.94 0 5.4-2.088 5.976-4.86h-5.976v-3.36h9.6c.06.396.12.804.12 1.224 0 5.292-4.308 9.6-9.6 9.6z"
                 />
-              </div>
-              <p>Your Vision. My Expertise.</p>
-              <div class="services-header-title">
-                <h1>Full-stack development</h1>
-                <h1>& Design Solutions</h1>
-              </div>
-              <div class="services-header-arrow-icon">
-                <h1>&#8595;</h1>
-              </div>
+              </svg>
+              <span>GSAP</span>
             </div>
-          </section>
-
-
-
-
-
-
-
-
-
-          
-    
-          <!-- home - services/skills section -->
-          <section class="services">
-            <div class="service-card" id="service-card-1">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Frontend Development </h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-1.jpg"
-                    alt="Front-End Development"
-                  />
-                </div>
-              </div>
+            <div class="tech-icon" title="Framer">
+              <i class="devicon-framermotion-original"></i>
+              <span>Framer</span>
             </div>
-            <div class="service-card" id="service-card-2">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Backend Development</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-2.jpg"
-                    alt="Backend Development"
-                  />
-                </div>
-              </div>
+            <div class="tech-icon" title="MySQL">
+              <i class="devicon-mysql-plain"></i>
+              <span>MySQL</span>
             </div>
-            <div class="service-card" id="service-card-3">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>UI/UX Design</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-3.jpg"
-                    alt="UI/UX Design"
-                  />
-                </div>
-              </div>
+            <div class="tech-icon" title="Shopify">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path
+                  d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.125-.192-.209-.192s-1.733-.125-1.733-.125-1.148-1.148-1.279-1.279c-.039-.039-.074-.058-.109-.074l-.803 19.022-.458 1.939zM12.471 4.2c0 .063-.021.138-.021.209-.418-.125-.878-.251-1.382-.376.042-.251.084-.481.105-.753.272.063.523.146.733.251.188.105.397.293.397.418 0 .104.042.188.168.251zm-.481-1.842c.188 0 .376.042.544.125-.251.544-.481 1.34-.607 1.945-.46-.125-.961-.272-1.486-.397.314-1.005.878-1.673 1.549-1.673zm.314-.544c.146 0 .293.021.439.063.021.021.063.042.105.063-.795.272-1.654 1.382-1.989 3.369l-1.172-.314c.376-1.757 1.34-3.181 2.617-3.181zM20.86 6.456c-.042 0-1.005-.063-1.005-.063s-1.046-1.046-1.233-1.233l-.481.125-.803 19.001 7.216-1.561-2.604-17.71c-.021-.125-.125-.188-.209-.188l-.881.629zM11.73 8.326l-.607 1.842s-.523-.272-1.172-.272c-.941 0-.983.586-.983.753 0 .815 2.135 1.13 2.135 3.055 0 1.507-.961 2.489-2.239 2.489-1.549 0-2.344-1.005-2.344-1.005l.418-1.382s.815.69 1.507.69c.439 0 .627-.356.627-.607 0-1.067-1.757-1.109-1.757-2.888 0-1.486 1.067-2.93 3.223-2.93.836 0 1.192.251 1.192.255z"
+                />
+              </svg>
+              <span>Shopify</span>
             </div>
-            <div class="service-card" id="service-card-4">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Web Applications</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-4.jpg"
-                    alt="Web Applications"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-          
-
-
-        <!-- home - contact cta -->
-      <section class="contact-cta">
-        <div class="contact-button">
-          <a href="/contact"></a>
-          <div class="contact-text-small">
-            <p>Let's build something amazing together</p>
           </div>
-          <div class="contact-text-large"><h1>Get in touch</h1></div>
         </div>
       </section>
 
-<!-- home - footer -->
-<footer>
-    <div class="footer-container">
-      <div class="footer-symbols footer-symbols-1">
-        <img src="/images/global/s6.png" alt="" />
-        <img src="/images/global/s6.png" alt="" />
-      </div>
-      <div class="footer-symbols footer-symbols-2">
-        <img src="/images/global/s6.png" alt="" />
-        <img src="/images/global/s6.png" alt="" />
-      </div>
-      <div class="footer-header">
-        <h1>Prashant Koirala</h1>
-      </div>
-      <div class="footer-row">
-        <div class="footer-col">
-          <p>Explore</p>
-          <p><a href="/home">Home</a></p>
-          <p><a href="/contact">Contact</a></p>
+      <!-- home - featured work (scroll-based) -->
+      <section class="featured-work-scroll" id="work">
+        <div class="featured-scroll-header">
+          <h1>Featured Projects</h1>
         </div>
-        <div class="footer-col">
-          <p>Creative Hub
-          </p>
-          <p><a href="https://www.prashantkoirala.info.np" target="_blank">View Portfolio</a></p>
-          <p><a href="https://prashantkoirala.hashnode.dev/" target="_blank">View Blog</a></p>
+        <div class="featured-scroll-container">
+          <a
+            href="https://aurelia-lyart.vercel.app/"
+            target="_blank"
+            class="project-card"
+            data-index="1"
+          >
+            <div class="project-card-img">
+              <img
+                src="/images/hero/aurelia.png"
+                alt="Aurelia"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card-info">
+              <h3>Aurelia</h3>
+            </div>
+          </a>
+          <a
+            href="https://krutik-portfolio-beta.vercel.app/"
+            target="_blank"
+            class="project-card"
+            data-index="2"
+          >
+            <div class="project-card-img">
+              <img
+                src="/images/hero/krutik-portfolio.png"
+                alt="Krutik Portfolio"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card-info">
+              <h3>Krutik Portfolio</h3>
+            </div>
+          </a>
+          <a
+            href="https://luxe-studio-ecommerce-jf69.vercel.app/"
+            target="_blank"
+            class="project-card"
+            data-index="3"
+          >
+            <div class="project-card-img">
+              <img
+                src="/images/hero/noir.png"
+                alt="Noir"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card-info">
+              <h3>Noir</h3>
+            </div>
+          </a>
+          <a
+            href="https://real-estate-webiste-swart.vercel.app/"
+            target="_blank"
+            class="project-card"
+            data-index="4"
+          >
+            <div class="project-card-img">
+              <img
+                src="/images/hero/realestate.png"
+                alt="Real Estate"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card-info">
+              <h3>Real Estate</h3>
+            </div>
+          </a>
+          <a
+            href="https://workflow-app-amber.vercel.app/"
+            target="_blank"
+            class="project-card"
+            data-index="5"
+          >
+            <div class="project-card-img">
+              <img
+                src="/images/hero/workflow.png"
+                alt="Workflow"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card-info">
+              <h3>Workflow</h3>
+            </div>
+          </a>
         </div>
-        <div class="footer-col">
-          <p>Connect</p>
-          <p>
-            <a href="https://www.linkedin.com/in/prashantkoirala/" target="_blank">LinkedIn</a>
-          </p>
-          <p>
-            <a href="https://github.com/prashantkoirala465" target="_blank"
-              >Github</a
+        <div class="featured-scroll-indicator">
+          <div class="scroll-dot active" data-index="0"></div>
+          <div class="scroll-dot" data-index="1"></div>
+          <div class="scroll-dot" data-index="2"></div>
+          <div class="scroll-dot" data-index="3"></div>
+          <div class="scroll-dot" data-index="4"></div>
+        </div>
+      </section>
+
+      <!-- home - services header -->
+      <section class="services-header" id="services">
+        <div class="services-header-content">
+          <div class="services-profile-icon">
+            <img
+              src="/images/services-header/portrait.jpeg"
+              alt="Karishma Kumavat's Portrait"
+            />
+          </div>
+          <p>Your Vision. My Expertise.</p>
+          <div class="services-header-title">
+            <h1>Full-stack development</h1>
+            <h1>& Design Solutions</h1>
+          </div>
+          <div class="services-header-arrow-icon">
+            <h1>&#8595;</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - services/skills section -->
+      <section class="services">
+        <div class="service-card" id="service-card-1">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Frontend Development</h1>
+              <p class="service-desc">
+                Building responsive, pixel-perfect interfaces with modern
+                frameworks. Crafting smooth animations and interactive
+                experiences that captivate users.
+              </p>
+            </div>
+            <div class="service-card-img">
+              <img
+                src="/images/services/service-1.jpg"
+                alt="Front-End Development"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="service-card" id="service-card-2">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Backend Development</h1>
+              <p class="service-desc">
+                Architecting robust server-side solutions with scalable APIs and
+                databases. Ensuring security, performance, and reliability at
+                every layer.
+              </p>
+            </div>
+            <div class="service-card-img">
+              <img
+                src="/images/services/service-2.jpg"
+                alt="Backend Development"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+  
+        <div class="service-card" id="service-card-4">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Web Applications</h1>
+              <p class="service-desc">
+                Full-stack web apps built for scale — from real-time dashboards
+                to complex SaaS platforms. End-to-end delivery, from concept to
+                deployment.
+              </p>
+            </div>
+            <div class="service-card-img">
+              <img
+                src="/images/services/service-4.jpg"
+                alt="Web Applications"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - footer -->
+      <footer id="contact">
+        <div class="footer-container">
+          <div class="footer-header">
+            <h1>Contact Me</h1>
+          </div>
+          <div class="footer-contact-row">
+            <div class="footer-contact-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <a href="mailto:karishmakumavat27@gmail.com"
+                >karishmakumavat27@gmail.com</a
+              >
+            </div>
+            <div class="footer-contact-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              <a href="tel:+9779800000000">9512490729</a>
+            </div>
+          </div>
+          <div class="footer-social-icons">
+            <a
+              href="https://www.linkedin.com/in/prashantkoirala/"
+              target="_blank"
+              class="footer-social-icon"
+              aria-label="LinkedIn"
             >
-          </p>
-          <p>
-            <a href="https://x.com/arkynox_" target="_blank"
-              >Twitter</a
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/prashantkoirala465"
+              target="_blank"
+              class="footer-social-icon"
+              aria-label="GitHub"
             >
-          </p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="copyright-info">
+            <p class="mn">&copy; Karishma Kumavat // 2025</p>
+          </div>
         </div>
-        <div class="footer-col">
-          <p>Extras</p>
-          <p>
-            <a href="https://www.awwwards.com/winner-list/" target="_blank"
-              >Design Archive</a>
-          </p>
-          
-          <p><a href="https://www.pillarstack.com/" target="_blank"
-            > Basic References</a></p>
-        
-            <p><a href="https://blog.olivierlarose.com/" target="_blank"
-                >Animation References</a></p>
-    
-
-        </div>
-        
-      </div>
-      <div class="copyright-info">
-        <p class="mn">© - Prashant Koirala // 2025</p>
-        <p class="mn"></p>
-      </div>
-      <div class="explosion-container"></div>
-    </div>
-  </footer>
-
-
-
+      </footer>
     </div>
     <script type="module" src="/js/transition.js"></script>
     <script type="module" src="/js/lenis-scroll.js"></script>
@@ -396,7 +553,5 @@
     <script type="module" src="/js/services.js"></script>
     <script type="module" src="/js/footer.js"></script>
     <script type="module" src="/js/about.js"></script>
-    
-    
   </body>
 </html>

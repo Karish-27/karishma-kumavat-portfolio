@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Check if link points to the current page
   function isSamePage(href) {
-    // Handle empty or invalid links
-    if (!href || href === "#" || href === "") return true;
+    // Handle empty, invalid, or hash-only links (all are same-page)
+    if (!href || href === "#" || href === "" || href.startsWith("#")) return true;
 
     const currentPath = window.location.pathname; // Current page path
 
@@ -99,7 +99,48 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Prevent navigation for same-page links and close menu
+      // Hash links (#about, #services, etc.) — play transition then scroll
+      if (href && href.startsWith("#") && href !== "#") {
+        console.log("Hash link - playing transition and scrolling");
+        event.preventDefault();
+        event.stopImmediatePropagation(); // Prevent menu.js from also handling
+
+        const targetId = href.substring(1);
+        const targetEl = document.getElementById(targetId);
+
+        // Close menu if open (restore body scroll immediately)
+        const menuToggleBtn = document.querySelector(".menu-toggle-btn");
+        const navOverlay = document.querySelector(".nav-overlay");
+        if (menuToggleBtn && menuToggleBtn.classList.contains("menu-open")) {
+          menuToggleBtn.classList.remove("menu-open");
+          if (navOverlay) {
+            navOverlay.style.pointerEvents = "none";
+            gsap.set(navOverlay, { opacity: 0 });
+            gsap.set(
+              [".nav-item", ".nav-footer-item-header", ".nav-footer-item-copy"],
+              { opacity: 0, y: "100%" }
+            );
+          }
+          // Reset menu labels so button shows "MENU" not "CLOSE"
+          gsap.set(".open-label", { y: "0rem" });
+          gsap.set(".close-label", { y: "0rem" });
+          // Restore body scroll
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.width = "";
+        }
+
+        // Play colorful transition, scroll, then reveal
+        animateTransition().then(() => {
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "instant" });
+          }
+          revealTransition();
+        });
+        return;
+      }
+
+      // Prevent navigation for same-page links (bare # or empty)
       if (isSamePage(href)) {
         console.log("Same page detected - preventing navigation");
         event.preventDefault();

@@ -13,13 +13,24 @@ nav {
   }
   
   nav .logo {
-    padding: 0.5em 0.65em;
+    padding: 0.35em 0.5em;
     background-color: var(--fg);
   }
-  
-  nav .logo a {
+
+  nav .logo a,
+  nav .logo .logo-link {
     color: var(--bg);
     user-select: none;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  nav .logo .logo-img {
+    width: 40px;
+    height: auto;
+    display: block;
+    object-fit: contain;
   }
   
   nav .menu-toggle-btn {

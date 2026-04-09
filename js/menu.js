@@ -117,4 +117,56 @@ document.addEventListener("DOMContentLoaded", () => {
       isMenuOpen = false; // Update menu state
     }
   });
+
+  // Handle nav item clicks — scroll to section and close menu
+  const navLinks = document.querySelectorAll(".nav-item a[data-section]");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const sectionId = link.dataset.section;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      // Close the menu directly (don't rely on menuToggleBtn.click which races)
+      if (isMenuOpen) {
+        // Kill any ongoing animations
+        gsap.killTweensOf([navOverlay, openLabel, closeLabel, navItems]);
+
+        // Disable pointer events on overlay
+        navOverlay.style.pointerEvents = "none";
+        // Remove "menu-open" class from toggle button
+        menuToggleBtn.classList.remove("menu-open");
+        // Restore body scroll
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+
+        // Animate labels back
+        gsap.to(openLabel, { y: "0rem", duration: 0.3 });
+        gsap.to(closeLabel, { y: "0rem", duration: 0.3 });
+
+        // Fade out overlay, then scroll to target
+        gsap.to(navOverlay, {
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => {
+            gsap.set(
+              [navItems, ".nav-footer-item-header", ".nav-footer-item-copy"],
+              { opacity: 0, y: "100%" }
+            );
+            isAnimating = false;
+            isMenuOpen = false;
+
+            // Now scroll to the target section
+            target.scrollIntoView({ behavior: "smooth" });
+          },
+        });
+
+        isMenuOpen = false;
+      } else {
+        // Menu not open, just scroll
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
 });

@@ -2,12 +2,13 @@
 .about-hero {
   position: relative;
   width: 100vw;
-  height: 100svh;
-  padding: 8em 2em 6em 2em;
+  min-height: 100svh;
+  padding: 8em 2em 4em 2em;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  gap: 2em;
   background-color: var(--bg);
   color: var(--fg);
   overflow: hidden;
@@ -24,14 +25,15 @@
 .about-hero .about-hero-bio {
   text-align: center;
   width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
 }
 
 .about-hero .about-hero-portrait {
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(10deg);
-  width: 15%;
+  position: relative;
+  z-index: 2;
+  width: 180px;
   aspect-ratio: 5/7;
   border-radius: 1em;
   overflow: hidden;
@@ -39,10 +41,58 @@
   outline: 0.25em solid var(--accent1);
 }
 
-.about-hero .about-hero-bio {
+/* about - tech stack */
+.about-tech-stack {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  margin-top: 4em;
+  padding: 2em;
+  background-color: var(--bg);
+  border: 0.2em solid var(--fg);
+  border-radius: 1em;
+}
+
+.about-tech-stack .tech-stack-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5em;
+}
+
+.about-tech-stack .tech-icon {
   display: flex;
   flex-direction: column;
-  gap: 2em;
+  align-items: center;
+  gap: 0.4em;
+  width: 70px;
+  transition: transform 0.3s ease;
+}
+
+.about-tech-stack .tech-icon:hover {
+  transform: translateY(-4px);
+}
+
+.about-tech-stack .tech-icon i,
+.about-tech-stack .tech-icon svg {
+  font-size: 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--fg);
+  fill: var(--fg);
+  transition: color 0.3s ease, fill 0.3s ease;
+}
+
+.about-tech-stack .tech-icon:hover i,
+.about-tech-stack .tech-icon:hover svg {
+  color: #7c3aed;
+  fill: #7c3aed;
+}
+
+.about-tech-stack .tech-icon span {
+  font-size: 0.65rem;
+  font-family: var(--font-mono, monospace);
+  opacity: 0.6;
 }
 
 /* about - about copy */
@@ -195,15 +245,28 @@
     width: 100%;
   }
 
-  .about-hero .about-hero-portrait {
-    width: 25%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(0deg);
+  .about-tech-stack {
+    width: 100%;
+    padding: 1.5em;
   }
 
-  .about-hero .about-hero-portrait img {
-    position: absolute;
-    height: 110%;
+  .about-tech-stack .tech-stack-grid {
+    gap: 1em;
+  }
+
+  .about-tech-stack .tech-icon {
+    width: 55px;
+  }
+
+  .about-tech-stack .tech-icon i,
+  .about-tech-stack .tech-icon svg {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .about-hero .about-hero-portrait {
+    width: 140px;
   }
 
   .about-copy .about-copy-content {

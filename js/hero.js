@@ -15,17 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Select hero image element
   const heroImg = document.querySelector(".hero-img img");
-  let currentImageIndex = 1; // Tracks current image in sequence
-  const totalImages = 10; // Total number of images for cycling
+  let currentImageIndex = 0; // Tracks current image in sequence
+  const heroImages = [
+    "/images/hero/aurelia.png",
+    "/images/hero/krutik-portfolio.png",
+    "/images/hero/noir.png",
+    "/images/hero/realestate.png",
+    "/images/hero/workflow.png",
+  ];
   let scrollTriggerInstance = null; // Stores ScrollTrigger instance for cleanup
 
   // Cycle through images every 250ms
   setInterval(() => {
-    // Increment image index, reset to 1 if it exceeds totalImages
-    currentImageIndex =
-      currentImageIndex >= totalImages ? 1 : currentImageIndex + 1;
-    // Update hero image source
-    heroImg.src = `/images/work-items/work-item-${currentImageIndex}.jpg`;
+    currentImageIndex = (currentImageIndex + 1) % heroImages.length;
+    heroImg.src = heroImages[currentImageIndex];
   }, 250);
 
   // Initialize animations with ScrollTrigger

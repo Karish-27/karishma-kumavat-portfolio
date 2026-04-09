@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Pin service card during scroll
         const pinTrigger = ScrollTrigger.create({
           trigger: service, // Current service card
-          start: "top 45%", // Pin when top hits 45% of viewport
-          endTrigger: ".contact-cta", // End at contact CTA section
+          start: "top 10%", // Pin when top hits 10% of viewport (near top so full card is visible)
+          endTrigger: "footer", // End at contact CTA section
           end: "top 90%", // End when contact CTA top hits 90% of viewport
           pin: true, // Pin the card in place
           pinSpacing: false, // No extra spacing for pinned elements
@@ -63,12 +63,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Animate inner card content with vertical movement
         const scrollAnimation = gsap.to(serviceCardInner, {
-          y: `-${(services.length - index) * 14}vh`, // Move up based on card position
+          y: `-${(services.length - index) * 10}vh`, // Move up based on card position
           ease: "none", // Linear animation for smooth scroll
           scrollTrigger: {
             trigger: service, // Current service card
-            start: "top 45%", // Start animation at 45% of viewport
-            endTrigger: ".contact-cta", // End at contact CTA
+            start: "top 10%", // Start animation at 10% of viewport
+            endTrigger: "footer", // End at contact CTA
             end: "top 90%", // End when contact CTA top hits 90%
             scrub: true, // Tie animation to scroll position
           },
