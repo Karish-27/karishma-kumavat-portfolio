@@ -50,7 +50,7 @@
 /* hero social icons */
 .hero-social-icons {
   position: absolute;
-  bottom: 5em;
+  bottom: 2em;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
