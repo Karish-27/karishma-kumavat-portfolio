@@ -38,7 +38,10 @@ footer .footer-social-icon {
   height: 40px;
   color: #e5e5e5;
   opacity: 0.85;
-  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 footer .footer-social-icon:hover {
@@ -111,6 +114,28 @@ footer .copyright-info p {
   }
 
   footer .footer-logo h1 {
-    font-size: clamp(2rem, 13vw, 5rem);
+    font-size: clamp(2rem, 9vw, 5rem);
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  footer .footer-logo h1 {
+    font-size: clamp(2rem, 12vw, 3rem);
+    word-break: break-word;
+    line-height: 1.2;
+  }
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: inline;
   }
 }
