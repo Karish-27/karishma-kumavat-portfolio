@@ -23,22 +23,22 @@
   }
   
   .transition-overlay.overlay-1 {
-    background-color: var(--fg);
+    background-color: #2e1065;
   }
-  
+
   .transition-overlay.overlay-2 {
-    background-color: var(--accent1);
+    background-color: #4c1d95;
   }
-  
+
   .transition-overlay.overlay-3 {
-    background-color: var(--accent2);
+    background-color: #6d28d9;
   }
-  
+
   .transition-overlay.overlay-4 {
-    background-color: var(--accent3);
+    background-color: #8b5cf6;
   }
-  
+
   .transition-overlay.overlay-5 {
-    background-color: var(--accent4);
+    background-color: #c4b5fd;
   }
   
