@@ -101,34 +101,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Hash links (#about, #services, etc.) — play transition then scroll
       if (href && href.startsWith("#") && href !== "#") {
+        // Nav overlay links are handled exclusively by menu.js
+        // (which properly closes the menu and updates its internal state).
+        // Intercepting them here would desync menu.js's isMenuOpen flag.
+        if (link.closest(".nav-overlay")) {
+          return;
+        }
+
         console.log("Hash link - playing transition and scrolling");
         event.preventDefault();
-        event.stopImmediatePropagation(); // Prevent menu.js from also handling
 
         const targetId = href.substring(1);
         const targetEl = document.getElementById(targetId);
-
-        // Close menu if open (restore body scroll immediately)
-        const menuToggleBtn = document.querySelector(".menu-toggle-btn");
-        const navOverlay = document.querySelector(".nav-overlay");
-        if (menuToggleBtn && menuToggleBtn.classList.contains("menu-open")) {
-          menuToggleBtn.classList.remove("menu-open");
-          if (navOverlay) {
-            navOverlay.style.pointerEvents = "none";
-            gsap.set(navOverlay, { opacity: 0 });
-            gsap.set(
-              [".nav-item", ".nav-footer-item-header", ".nav-footer-item-copy"],
-              { opacity: 0, y: "100%" }
-            );
-          }
-          // Reset menu labels so button shows "MENU" not "CLOSE"
-          gsap.set(".open-label", { y: "0rem" });
-          gsap.set(".close-label", { y: "0rem" });
-          // Restore body scroll
-          document.body.style.position = "";
-          document.body.style.top = "";
-          document.body.style.width = "";
-        }
 
         // Play colorful transition, scroll, then reveal
         animateTransition().then(() => {
