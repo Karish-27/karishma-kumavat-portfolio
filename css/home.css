@@ -105,6 +105,9 @@
   position: relative;
   width: 100vw;
   overflow: hidden;
+  /* keep pinned section above scrolling sections */
+  z-index: 5;
+  background-color: var(--bg);
 }
 
 .featured-scroll-header {
@@ -119,7 +122,8 @@
 .featured-scroll-container {
   display: flex;
   gap: 2.5em;
-  padding: 3em 2em;
+  /* 15vw = (100vw - 70vw card) / 2 → centers first and last card */
+  padding: 3em 15vw 6em;
   width: max-content;
   will-change: transform;
 }
@@ -136,14 +140,6 @@
   text-decoration: none;
   color: var(--fg);
   cursor: pointer;
-  opacity: 0.5;
-  transform: scale(0.92);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-}
-
-.project-card.is-active {
   opacity: 1;
   transform: scale(1);
 }
@@ -163,7 +159,7 @@
 
 .project-card:hover .project-card-img {
   transform: scale(1.02);
-  box-shadow: 0 30px 80px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
 .project-card-img img {
@@ -180,18 +176,12 @@
 .project-card-info {
   margin-top: 1.25em;
   text-align: center;
-  opacity: 0;
-  transform: translateY(15px);
-  transition: all 0.4s ease;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .project-card-info h3 {
   font-size: 2rem;
-}
-
-.project-card.is-active .project-card-info {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .featured-scroll-indicator {
@@ -238,6 +228,15 @@
   overflow: hidden;
 }
 
+.services-header .services-profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 0.5em;
+  transform: scale(1.2);
+}
+
 .services-header .services-header-content {
   display: flex;
   flex-direction: column;
@@ -247,7 +246,7 @@
 }
 
 .services-header .services-header-title {
-  margin-bottom: 6em;
+  margin-bottom: 1.5em;
 }
 
 /* home - services / expertise */
@@ -297,8 +296,16 @@
 .services .service-card-img {
   flex: 1;
   min-width: 0;
-  border-radius: 2em;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.services .service-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* Purple shades for each card */
@@ -356,20 +363,61 @@
     height: 18px;
   }
 
-  /* featured projects mobile */
+  /* featured projects mobile — carousel */
   .featured-scroll-header h1 {
     font-size: 2.5rem;
   }
 
+  /* reset the GSAP-pinned layout; become a normal block */
+  .featured-work-scroll {
+    overflow: visible;
+    height: auto !important;
+  }
+
   .featured-scroll-container {
-    gap: 1.5em;
-    padding: 2em 1em;
+    /* native horizontal scroll-snap carousel */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 2em 0;
+    width: 100%;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    /* hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* reset any GSAP inline transform */
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .featured-scroll-container::-webkit-scrollbar {
+    display: none;
   }
 
   .project-card {
-    width: 85vw;
+    /* each card = full visible slot with padding on sides */
+    width: 100vw;
     max-width: none;
-    padding: 0.75em;
+    padding: 0 1.5em;
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    /* always fully visible */
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .project-card.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-card-info {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .project-card-img {
@@ -400,7 +448,7 @@
     justify-content: center;
     gap: 1em;
     text-align: center;
-    border: 0.2em solid var(--fg);
+    border: none;
     border-radius: 1em;
   }
 
@@ -413,8 +461,8 @@
   }
 
   .services .service-card-img {
-    aspect-ratio: 5/3;
-    border: 0.2em solid var(--fg);
+    border: none;
     border-radius: 1em;
+    width: 100%;
   }
 }

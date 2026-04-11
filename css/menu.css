@@ -14,7 +14,7 @@ nav {
   
   nav .logo {
     padding: 0.35em 0.5em;
-    background-color: var(--fg);
+    background-color: transparent;
   }
 
   nav .logo a,
@@ -146,6 +146,7 @@ nav {
     display: flex;
     justify-content: center;
     gap: 0.75em;
+    margin-bottom: 0.6em;
   }
   
   .nav-overlay .nav-footer .nav-footer-item .nav-footer-item-header p {

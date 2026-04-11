@@ -30,6 +30,10 @@
   gap: 2em;
 }
 
+.about-hero .about-hero-bio p {
+  line-height: 1.45;
+}
+
 .about-hero .about-hero-portrait {
   position: relative;
   z-index: 2;
@@ -66,16 +70,14 @@
   align-items: center;
   gap: 0.4em;
   width: 70px;
-  transition: transform 0.3s ease;
+  transform: scale(1);
+  transition: transform 1s cubic-bezier(0.33, 1, 0.68, 1);
+  will-change: transform;
 }
 
-.about-tech-stack .tech-icon:hover {
-  animation: pulse 0.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.25); }
+.about-tech-stack .tech-icon:hover,
+.about-tech-stack .tech-icon.is-active {
+  transform: scale(1.25);
 }
 
 .about-tech-stack .tech-icon i,
@@ -85,11 +87,13 @@
   height: 2.25rem;
   color: var(--fg);
   fill: var(--fg);
-  transition: color 0.3s ease, fill 0.3s ease;
+  transition: color 1s ease, fill 1s ease;
 }
 
 .about-tech-stack .tech-icon:hover i,
-.about-tech-stack .tech-icon:hover svg {
+.about-tech-stack .tech-icon:hover svg,
+.about-tech-stack .tech-icon.is-active i,
+.about-tech-stack .tech-icon.is-active svg {
   color: #7c3aed;
   fill: #7c3aed;
 }
