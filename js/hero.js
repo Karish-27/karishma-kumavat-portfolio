@@ -17,11 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroImg = document.querySelector(".hero-img img");
   let currentImageIndex = 0; // Tracks current image in sequence
   const heroImages = [
-    "/images/hero/aurelia.png",
-    "/images/hero/krutik-portfolio.png",
-    "/images/hero/noir.png",
-    "/images/hero/realestate.png",
-    "/images/hero/workflow.png",
+    "/images/work-items/Aurelia_thumbnail.jpg",
+    "/images/work-items/Krutik_thumbnail.jpg",
+    "/images/work-items/Noir_Thumbnail.jpg",
+    "/images/work-items/Nestprime_thumbnail.jpg",
+    "/images/work-items/Workflow_thumbnail.jpg",
   ];
   let scrollTriggerInstance = null; // Stores ScrollTrigger instance for cleanup
 

@@ -72,7 +72,7 @@ footer .footer-logo {
 }
 
 footer .footer-logo h1 {
-  font-size: clamp(3rem, 12vw, 11rem);
+  font-size: clamp(2rem, 4.5vw, 7rem);
   line-height: 1;
   letter-spacing: -0.02em;
   color: #e5e5e5;
@@ -114,14 +114,14 @@ footer .copyright-info p {
   }
 
   footer .footer-logo h1 {
-    font-size: clamp(2rem, 9vw, 5rem);
-    white-space: normal;
+    font-size: clamp(1.5rem, 7vw, 3.5rem);
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 600px) {
   footer .footer-logo h1 {
-    font-size: clamp(2rem, 12vw, 3rem);
+    font-size: clamp(1.2rem, 8vw, 2.5rem);
     word-break: break-word;
     line-height: 1.2;
   }

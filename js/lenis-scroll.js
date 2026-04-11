@@ -11,36 +11,42 @@ document.addEventListener("DOMContentLoaded", () => {
   let isMobile = window.innerWidth <= 900;
 
   // Define scroll settings for mobile and desktop
+  // Prevent Lenis from intercepting scroll inside the mobile carousel container
+  const lenisPrevent = (node) =>
+    !!(node && node.closest && node.closest(".featured-scroll-container"));
+
   const scrollSettings = isMobile
     ? {
-        duration: 1, // Scroll animation duration
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential easing
-        direction: "vertical", // Scroll direction
-        gestureDirection: "vertical", // Gesture direction for touch
-        smooth: true, // Enable smooth scrolling
-        smoothTouch: true, // Enable smooth scrolling for touch devices
-        touchMultiplier: 1.5, // Sensitivity for touch scrolling
-        infinite: false, // No infinite scroll
-        lerp: 0.05, // Linear interpolation for smoother scroll
-        wheelMultiplier: 1, // Scroll wheel sensitivity
-        orientation: "vertical", // Scroll orientation
-        smoothWheel: true, // Smooth wheel scrolling
-        syncTouch: true, // Sync touch scroll with native scroll
-      }
-    : {
-        duration: 1.2, // Slightly longer duration for desktop
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Same easing
+        duration: 1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         direction: "vertical",
         gestureDirection: "vertical",
         smooth: true,
-        smoothTouch: false, // Disable smooth touch on desktop
-        touchMultiplier: 2, // Higher sensitivity for touch
+        smoothTouch: true,
+        touchMultiplier: 1.5,
         infinite: false,
-        lerp: 0.1, // Slightly higher lerp for desktop
+        lerp: 0.05,
         wheelMultiplier: 1,
         orientation: "vertical",
         smoothWheel: true,
         syncTouch: true,
+        prevent: lenisPrevent,
+      }
+    : {
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: "vertical",
+        gestureDirection: "vertical",
+        smooth: true,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+        lerp: 0.1,
+        wheelMultiplier: 1,
+        orientation: "vertical",
+        smoothWheel: true,
+        syncTouch: true,
+        prevent: lenisPrevent,
       };
 
   // Initialize Lenis with selected scroll settings
@@ -82,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             orientation: "vertical",
             smoothWheel: true,
             syncTouch: true,
+            prevent: lenisPrevent,
           }
         : {
             duration: 1.2,
@@ -97,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
             orientation: "vertical",
             smoothWheel: true,
             syncTouch: true,
+            prevent: lenisPrevent,
           };
 
       // Create new Lenis instance with updated settings

@@ -148,6 +148,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Run animations on page load
   initAnimations();
 
+  // Auto-cycle tech-stack icon highlight
+  const techIcons = document.querySelectorAll(".about-tech-stack .tech-icon");
+  if (techIcons.length > 0) {
+    let activeIndex = 0;
+    techIcons[activeIndex].classList.add("is-active");
+    setInterval(() => {
+      techIcons[activeIndex].classList.remove("is-active");
+      activeIndex = (activeIndex + 1) % techIcons.length;
+      techIcons[activeIndex].classList.add("is-active");
+    }, 700);
+  }
+
   // Re-run animations on window resize to recalculate trigger points
   window.addEventListener("resize", () => {
     initAnimations();
